@@ -21,6 +21,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/barang-stok/{barang_stok}', [BarangstokController::class, 'destroy'])->name('barang-stok.destroy');
     Route::get('/kasir', [KasirController::class,'index'])->name('kasir');
     Route::post('/kasir', [KasirController::class,'store'])->name('kasir.store');
+    Route::get('/kasir/{id}/struk', [KasirController::class,'edit'])->name('kasir.edit');
     Route::get('/logout',[AuthController::class,'logout'])->name('logout');
 });
 

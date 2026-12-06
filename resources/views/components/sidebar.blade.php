@@ -43,9 +43,9 @@
                 <span>Dashboard</span>
             </a>
 
-            <a href="/kasir"
-               class="group flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-[14px] leading-5 font-normal text-[#525252] transition-colors duration-150 hover:bg-[#f4f4f5]/70 hover:text-[#171717] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b9382c]/40">
-                <svg class="h-4 w-4 shrink-0 text-[#737373] group-hover:text-[#525252]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <a href="{{ route('kasir') }}"
+               class="group flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-[14px] leading-5 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b9382c]/40 {{ request()->routeIs('kasir*') ? 'bg-[#f4f4f5] font-medium text-[#171717] ring-1 ring-inset ring-[#171717]/[0.06]' : 'font-normal text-[#525252] hover:bg-[#f4f4f5]/70 hover:text-[#171717]' }}">
+                <svg class="h-4 w-4 shrink-0 {{ request()->routeIs('kasir*') ? 'text-[#b9382c]' : 'text-[#737373] group-hover:text-[#525252]' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="8" cy="21" r="1" />
                     <circle cx="19" cy="21" r="1" />
                     <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
