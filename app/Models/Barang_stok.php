@@ -9,4 +9,11 @@ use Illuminate\Database\Eloquent\Model;
 class Barang_stok extends Model
 {
     protected $table = 'barang_stok';
+
+    public function BarangDetail()
+    {
+        return $this->hasOne(BarangDetail::class);
+    }
 }
+
+
