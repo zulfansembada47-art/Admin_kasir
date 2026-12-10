@@ -13,9 +13,10 @@ return new class extends Migration
     {
         Schema::create('pelanggans', function (Blueprint $table) {
             $table->id();
-            $table->string('user_id');
             $table->timestamps();
+            $table->foreignId('user_id')->constrained();
         });
+
     }
 
     /**

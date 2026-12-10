@@ -18,8 +18,8 @@ return new class extends Migration
             $table->string('foto');
             $table->string('barcode');
             $table->string('supplier');
-            $table->date('tanggal_kadluarasa');
-            $table->foreign('barang_stok_id')->references('id')->on('barang_stok');
+            $table->date('tanggal_kadaluarsa');
+            $table->foreign('barang_stok_id')->references('id')->on('barang_stok')->cascadeOnDelete();
             $table->timestamps();
         });
     }

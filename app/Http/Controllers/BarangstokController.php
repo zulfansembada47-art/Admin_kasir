@@ -22,21 +22,22 @@ class BarangstokController extends Controller
     
     public function store(Request $request)
     {
-        $data = $request -> validate([
-            "Kode Barang" => ["required","max:255"],
-            "Nama Barang" => ["required", "max:255"],
-            "Kategori" => ["required","max:255"],
-            "Satuan" => ["required","max:255"],
-            "Harga Beli" => ["required","max:255"],
-            "Harga Jual" => ["required","max:255"],
-            "Stok" => ["required","max:255"],
-            "Min Stok" => ["required","max:255"],
-            "Status" => ["required","max:255"],
-            "Aksi" => ["required","max:255"],
-        ]);
+    $data = $request->validate([
+        'kode_barang' => ['required', 'max:255', 'unique:barang_stok,kode_barang'],
+        'nama_barang' => ['required', 'max:255'],
+        'kategori'    => ['required', 'max:255'],
+        'satuan'      => ['required', 'max:255'],
+        'harga_beli'  => ['required', 'integer', 'min:0'],
+        'harga_jual'  => ['required', 'integer', 'min:0'],
+        'stok'        => ['required', 'integer', 'min:0'],
+        'min_stok'    => ['required', 'integer', 'min:0'],
+        'status'      => ['required', 'in:tersedia,habis,nonaktif'],
+    ]);
 
-        Barang_stok::create($data);
-        return redirect()->route('barang-stok');
+    Barang_stok::create($data);
+
+    return redirect()->route('barang-stok')
+        ->with('pesan-sukses', 'Barang berhasil ditambahkan');
     }
 
     public function edit(Barang_stok $barang_stok)
@@ -54,21 +55,22 @@ class BarangstokController extends Controller
 
     public function update(Request $request, Barang_stok $barang_stok)
     {
-        $data = $request -> validate([
-            "Kode Barang" => ["required","max:255"],
-            "Nama Barang" => ["required", "max:255"],
-            "Kategori" => ["required","max:255"],
-            "Satuan" => ["required","max:255"],
-            "Harga Beli" => ["required","max:255"],
-            "Harga Jual" => ["required","max:255"],
-            "Stok" => ["required","max:255"],
-            "Min Stok" => ["required","max:255"],
-            "Status" => ["required","max:255"],
-            "Aksi" => ["required","max:255"],
-        ]);
-        $barang_stok->update($data);
-        return redirect()->route("barang-stok");
-    
+    $data = $request->validate([
+        'kode_barang' => ['required', 'max:255', 'unique:barang_stok,kode_barang,' . $barang_stok->id],
+        'nama_barang' => ['required', 'max:255'],
+        'kategori'    => ['required', 'max:255'],
+        'satuan'      => ['required', 'max:255'],
+        'harga_beli'  => ['required', 'integer', 'min:0'],
+        'harga_jual'  => ['required', 'integer', 'min:0'],
+        'stok'        => ['required', 'integer', 'min:0'],
+        'min_stok'    => ['required', 'integer', 'min:0'],
+        'status'      => ['required', 'in:tersedia,habis,nonaktif'],
+    ]);
+
+    $barang_stok->update($data);
+
+    return redirect()->route('barang-stok')
+        ->with('pesan-sukses', 'Barang berhasil diperbarui');
     }
 
     public function destroy(Barang_stok $barang_stok)
